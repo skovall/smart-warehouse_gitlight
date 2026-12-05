@@ -1,0 +1,12 @@
+.venv/
+__pycache__/
+.pytest_cache/
+*.db
+node_modules/
+.gradle/
+build/
+local.properties
+.idea/
+
+server/.operator-token
+.venv_win/
