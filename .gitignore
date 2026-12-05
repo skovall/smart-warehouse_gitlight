@@ -7,3 +7,13 @@ node_modules/
 build/
 local.properties
 .idea/
+
+server/.operator-token
+.venv_win/
+
+.venv_win/
+.venv_win_old/
+server/.operator-token
+server/*.db*
+barcode_backups/
+*.apk
