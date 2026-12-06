@@ -1,1 +1,109 @@
-<!doctype html><html lang="ru"><meta charset="utf-8"><title>Smart Warehouse</title><style>body{font:15px system-ui;background:#f3f5f7;color:#172d32;margin:0}header{background:#173b39;color:white;padding:22px 32px}main{padding:24px;display:grid;grid-template-columns:340px 1fr;gap:20px}section{background:white;border-radius:12px;padding:20px;margin-bottom:16px}input,select,button{font:inherit;padding:10px;border:1px solid #ccd5d5;border-radius:7px;box-sizing:border-box}form>*{display:block;width:100%;margin:8px 0}button{cursor:pointer;background:#176b59;color:white} .map{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}.cell{color:#173b39;min-height:65px}table{width:100%;border-collapse:collapse}td,th{text-align:left;padding:9px;border-bottom:1px solid #ddd}small{color:#647777}#error{color:#a22}h2{margin-top:0}[hidden]{display:none!important}form label select{display:block;width:100%;margin-top:5px}#error:empty{display:none}#error{padding:12px;border-radius:8px;background:#fde8e8;color:#9b2424}#error.ok{background:#e2f4e9;color:#176b59}th{background:#eef4f3}article{min-width:0}article section{overflow-x:auto}button:hover{filter:brightness(.94)}button:disabled{opacity:.55} </style><header><b>SMART WAREHOUSE</b> · Рабочее место оператора</header><main><aside><section><h2>Новое задание</h2><form id="form"><select id="kind"><option value="place">Размещение</option><option value="move">Перемещение</option><option value="pick">Отбор</option></select><select id="product"></select><label id="sl">Откуда<select id="source"></select></label><label id="tl">Куда<select id="target"></select></label><input id="quantity" type="number" min="1" value="10" required><button type="button" id="rec">Рекомендовать ячейку</button><button>Создать задание</button></form><p id="error" role="status" aria-live="polite"></p></section><section><h2>Содержимое ячейки</h2><div id="detail">Выберите ячейку</div></section><section><label>Адрес API<input id="api" value="http://localhost:8000"></label><button id="connect">Подключить</button></section></aside><article><section><h2>Карта склада</h2><input id="search" placeholder="Поиск товара"><label><input type="checkbox" id="heat"> Тепловая карта</label><div id="map"></div></section><section><h2>Задания</h2><div id="tasks"></div></section><section><h2>Журнал операций</h2><div id="journal"></div></section></article></main><script src="renderer.js"></script></html>
+<!doctype html>
+<html lang="ru">
+<meta charset="utf-8">
+<title>Smart Warehouse</title>
+<style>body{font:15px system-ui;background:#f3f5f7;color:#172d32;margin:0}header{background:#173b39;color:white;padding:22px 32px}main{padding:24px;display:grid;grid-template-columns:340px 1fr;gap:20px}section{background:white;border-radius:12px;padding:20px;margin-bottom:16px}input,select,button{font:inherit;padding:10px;border:1px solid #ccd5d5;border-radius:7px;box-sizing:border-box}
+form>*{display:block;width:100%;margin:8px 0}
+button{cursor:pointer;background:#176b59;color:white} .map{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}.cell{color:#173b39;min-height:65px}
+table{width:100%;border-collapse:collapse}
+td,th{text-align:left;padding:9px;border-bottom:1px solid #ddd}small{color:#647777}
+#error{color:#a22}h2{margin-top:0}[hidden]{display:none!important}
+form label select{display:block;width:100%;margin-top:5px}
+#error:empty{display:none}
+#error{padding:12px;border-radius:8px;background:#fde8e8;color:#9b2424}
+#error.ok{background:#e2f4e9;color:#176b59}th{background:#eef4f3}article{min-width:0}article section{overflow-x:auto}
+button:hover{filter:brightness(.94)}
+button:disabled{opacity:.55} #legend{display:flex;flex-wrap:wrap;gap:6px;margin:12px 0}
+#legend span{padding:5px 8px;border-radius:4px}
+#quantity:invalid{border-color:#b91c1c}#connection{float:right;font-size:13px} button:disabled{cursor:not-allowed} .cancel{background:#865b4a;padding:6px} #available{line-height:1.6} 
+#tasks table {min-width:850px;table-layout:auto}
+#tasks th,#tasks td {vertical-align:middle;overflow-wrap:normal}
+#tasks th:nth-child(4),#tasks th:nth-child(5),#tasks td:nth-child(4),#tasks td:nth-child(5),#tasks td:last-child {white-space:nowrap}
+#tasks th:last-child {width:100px}
+#cellReport table{min-width:480px} #cellReport h2{margin-bottom:8px} #cellReport .report-header{display:flex;gap:12px;align-items:center;justify-content:space-between;flex-wrap:wrap} #cellReport td:nth-child(2),#cellReport td:nth-child(3){white-space:nowrap} #search {width: min(320px,100%);user-select:text;pointer-events:auto}
+
+body{overflow-anchor:none} header{position:sticky;top:0;z-index:2} .cell[aria-pressed="true"]{outline:3px solid #176b59;outline-offset:-3px} .cell:focus-visible{outline:3px solid #2463a8;outline-offset:-3px}
+dialog{max-width:420px;width:calc(100% - 48px);border:1px solid #ccd5d5;border-radius:12px;padding:24px;color:#172d32;box-shadow:0 12px 40px #0003}dialog::backdrop{background:#173b3970}dialog h2{font-size:20px}dialog .dialog-actions{display:flex;justify-content:flex-end;gap:12px;margin-top:20px}dialog .secondary{background:#e5e7eb;color:#45535d}
+#cancelCount{display:inline-block;margin-left:14px;padding:4px 9px;border-radius:5px;background:#345b58;color:white} #cancelCount.attention{background:#b45309} #cancelRequests .request-card{padding:10px 0;border-bottom:1px solid #ddd} #cancelRequests p{white-space:pre-line;margin:0 0 6px} #cancelRequests button{margin:3px 4px 3px 0;padding:7px} #journalSection .report-header{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap} #cancelSection{scroll-margin-top:100px}
+</style>
+<header>
+<b>SMART WAREHOUSE</b> · Рабочее место оператора <a id="cancelCount" href="#cancelSection" role="status" aria-live="polite">Заявок на отмену нет</a> <span id="connection" role="status">Проверяем соединение…</span></header>
+<main>
+<aside>
+<section>
+<h2>Новое задание</h2>
+<form id="form">
+<small>1. Выберите операцию</small><select id="kind">
+<option value="place">Размещение</option>
+<option value="move">Перемещение</option>
+<option value="pick">Отбор</option>
+</select>
+<small id="operationHint"></small><small>2. Выберите товар</small><select id="product">
+</select>
+<label id="sl">Откуда<select id="source">
+</select>
+</label>
+<label id="tl">Куда<select id="target">
+</select>
+</label>
+<small>3. Укажите количество (шт.)</small><input id="quantity" type="number" min="1" step="1" placeholder="Введите количество" value="10" required>
+<small id="available">
+</small>
+<button type="button" id="rec">Рекомендовать ячейку</button>
+<button id="submit">Создать задание</button>
+</form>
+<p id="error" role="status" aria-live="polite" hidden></p>
+</section>
+<section>
+<label>Адрес API<input id="api" value="http://localhost:8000">
+</label>
+<button id="connect">Подключить</button>
+</section>
+<section id="cancelSection"><h2>Заявки на отмену</h2><div id="cancelRequests">Нет новых заявок</div></section>
+</aside>
+<article>
+<section>
+<h2>Карта склада</h2><p>Нажмите на ячейку, чтобы посмотреть её содержимое. Поиск выделяет подходящие ячейки.</p>
+<input id="search" type="search" autocomplete="off" placeholder="Поиск товара" aria-label="Поиск товара">
+<label>
+<input type="checkbox" id="heat"> Тепловая карта</label>
+<div id="legend" hidden>
+<span style="background:#8eb69b">Пусто</span>
+<span style="background:#acc5a0">1–25%</span>
+<span style="background:#c8ce9e">26–50%</span>
+<span style="background:#d9c58f">51–75%</span>
+<span style="background:#d8ac7c">76–99%</span>
+<span style="background:#cc8d62;color:#30382d">100%+</span>
+</div>
+<div id="map">
+</div>
+<div id="searchResults" hidden></div>
+</section>
+<section id="cellReport">
+<div class="report-header"><h2>Содержимое ячейки</h2><button type="button" id="exportCell" disabled>Скачать CSV</button></div>
+<div id="detail" aria-live="polite">Выберите ячейку на карте</div>
+</section>
+<section>
+<h2>Задания</h2><label>Показать: <select id="filter"><option value="pending">Ожидающие</option><option value="cancel_requested">Заявки на отмену</option><option value="done">Выполненные</option><option value="partial">Выполнены частично</option><option value="cancelled">Отменённые</option><option value="all">Все</option></select></label>
+<div id="tasks">
+</div>
+</section>
+<section id="journalSection">
+<div class="report-header"><h2>Журнал операций</h2><button type="button" id="exportJournal" disabled>Скачать CSV для Excel</button></div>
+<div id="journal">
+</div>
+</section>
+</article>
+</main>
+<dialog id="actionConfirm" aria-labelledby="confirmTitle">
+<form method="dialog">
+<h2 id="confirmTitle">Подтверждение</h2>
+<p id="confirmMessage"></p>
+<div class="dialog-actions"><button class="secondary" value="cancel">Назад</button><button value="confirm" autofocus>Подтвердить</button></div>
+</form>
+</dialog>
+<script src="cell-report.js"></script>
+<script src="address-order.js"></script>
+<script src="renderer.js">
+</script>
+</html>

@@ -7,3 +7,47 @@ node_modules/
 build/
 local.properties
 .idea/
+
+server/.operator-token
+.venv_win/
+
+.venv_win/
+.venv_win_old/
+server/.operator-token
+server/*.db*
+barcode_backups/
+*.apk
+
+# Portable EXE build
+/build/
+/dist/
+/release/
+/platform-tools/
+/portable-test/
+/warehouse-server.spec
+
+# Python
+.venv_win/
+__pycache__/
+*.pyc
+
+# Node.js
+node_modules/
+
+# Android and IDE
+.idea/
+.gradle/
+build/
+local.properties
+*.apk
+*.aab
+
+# Security
+.operator-token
+.env
+
+# Temporary files
+*.log
+*.db-wal
+*.db-shm
+*.db-journal
