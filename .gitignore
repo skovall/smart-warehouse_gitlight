@@ -1,53 +1,26 @@
-.venv/
+# Local dependencies and IDE
+.venv*/
+node_modules/
+.idea/
+.gradle/
+local.properties
 __pycache__/
 .pytest_cache/
-*.db
-node_modules/
-.gradle/
+*.pyc
+# Generated builds
 build/
-local.properties
-.idea/
-
-server/.operator-token
-.venv_win/
-
-.venv_win/
-.venv_win_old/
-server/.operator-token
-server/*.db*
-barcode_backups/
-*.apk
-
-# Portable EXE build
-/build/
 /dist/
 /release/
 /platform-tools/
+/android-apk/
 /portable-test/
 /warehouse-server.spec
-
-# Python
-.venv_win/
-__pycache__/
-*.pyc
-
-# Node.js
-node_modules/
-
-# Android and IDE
-.idea/
-.gradle/
-build/
-local.properties
 *.apk
 *.aab
-
-# Security
+# Local data and secrets
+*.db
+*.db-*
 .operator-token
 .env
-
-# Temporary files
 *.log
-*.db-wal
-*.db-shm
-*.db-journal
+barcode_backups/

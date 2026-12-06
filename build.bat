@@ -15,20 +15,30 @@ echo [1/4] Checking required files...
 
 if not exist ".venv_win\Scripts\python.exe" goto error
 if not exist "server\run_server.py" goto error
-if not exist "server\warehouse_v2.db" goto error
+
 if not exist "desktop\assets\warehouse_icon.ico" goto error
 if not exist "desktop\electron-builder.json" goto error
-if not exist "platform-tools\adb.exe" goto error
+
 if not exist "desktop\node_modules\.bin\electron-builder.cmd" goto error
 
 echo.
 echo [2/4] Building Android APK...
-if not defined JAVA_HOME set "JAVA_HOME=C:\Users\Admin\.jdks\temurin-17.0.21.1"
-if not defined ANDROID_HOME set "ANDROID_HOME=F:\SDK_AndroidSim"
+if not defined JAVA_HOME goto error
+if not defined ANDROID_HOME set "ANDROID_HOME=%ANDROID_SDK_ROOT%"
+if not defined ANDROID_HOME goto error
 set "ANDROID_SDK_ROOT=%ANDROID_HOME%"
 if not exist "%JAVA_HOME%\bin\java.exe" goto error
 if not exist "%ANDROID_HOME%\platform-tools\adb.exe" goto error
 set "PATH=%JAVA_HOME%\bin;%PATH%"
+if not exist "platform-tools" mkdir "platform-tools"
+xcopy "%ANDROID_HOME%\platform-tools\*" "platform-tools\" /E /I /Y >nul
+if errorlevel 1 goto error
+".venv_win\Scripts\python.exe" -m pip install pyinstaller
+if errorlevel 1 goto error
+".venv_win\Scripts\python.exe" server\init_demo_db.py
+if errorlevel 1 goto error
+powershell -NoProfile -Command "[IO.File]::WriteAllText((Join-Path (Get-Location) 'mobile/local.properties'), ('sdk.dir=' + $env:ANDROID_HOME.Replace('\','/')), (New-Object Text.UTF8Encoding($false)))"
+if errorlevel 1 goto error
 cd mobile
 call gradlew.bat assembleDebug
 if errorlevel 1 goto error
