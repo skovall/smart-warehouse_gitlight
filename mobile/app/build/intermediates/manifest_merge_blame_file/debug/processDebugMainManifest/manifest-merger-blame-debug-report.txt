@@ -1,0 +1,214 @@
+1<?xml version="1.0" encoding="utf-8"?>
+2<manifest xmlns:android="http://schemas.android.com/apk/res/android"
+3    package="com.smartwarehouse.app"
+4    android:versionCode="2"
+5    android:versionName="5.8" >
+6
+7    <uses-sdk
+8        android:minSdkVersion="23"
+9        android:targetSdkVersion="32" />
+10
+11    <uses-permission android:name="android.permission.INTERNET" />
+11-->F:\hakaton_1C\SmartWarehouse_V5_8\mobile\app\src\main\AndroidManifest.xml:3:5-66
+11-->F:\hakaton_1C\SmartWarehouse_V5_8\mobile\app\src\main\AndroidManifest.xml:3:22-64
+12    <uses-permission android:name="android.permission.CAMERA" />
+12-->F:\hakaton_1C\SmartWarehouse_V5_8\mobile\app\src\main\AndroidManifest.xml:4:5-64
+12-->F:\hakaton_1C\SmartWarehouse_V5_8\mobile\app\src\main\AndroidManifest.xml:4:22-62
+13    <uses-permission android:name="android.permission.RECORD_AUDIO" />
+13-->F:\hakaton_1C\SmartWarehouse_V5_8\mobile\app\src\main\AndroidManifest.xml:5:5-70
+13-->F:\hakaton_1C\SmartWarehouse_V5_8\mobile\app\src\main\AndroidManifest.xml:5:22-68
+14
+15    <queries>
+15-->F:\hakaton_1C\SmartWarehouse_V5_8\mobile\app\src\main\AndroidManifest.xml:7:5-14:15
+16        <intent>
+16-->F:\hakaton_1C\SmartWarehouse_V5_8\mobile\app\src\main\AndroidManifest.xml:8:9-10:18
+17            <action android:name="android.intent.action.TTS_SERVICE" />
+17-->F:\hakaton_1C\SmartWarehouse_V5_8\mobile\app\src\main\AndroidManifest.xml:9:13-71
+17-->F:\hakaton_1C\SmartWarehouse_V5_8\mobile\app\src\main\AndroidManifest.xml:9:21-69
+18        </intent>
+19        <intent>
+19-->F:\hakaton_1C\SmartWarehouse_V5_8\mobile\app\src\main\AndroidManifest.xml:11:9-13:18
+20            <action android:name="android.speech.RecognitionService" />
+20-->F:\hakaton_1C\SmartWarehouse_V5_8\mobile\app\src\main\AndroidManifest.xml:12:13-71
+20-->F:\hakaton_1C\SmartWarehouse_V5_8\mobile\app\src\main\AndroidManifest.xml:12:21-69
+21        </intent>
+22    </queries>
+23
+24    <!-- Don't require camera, as this requires a rear camera. This allows it to work on the Nexus 7 -->
+25    <uses-feature
+25-->[com.journeyapps:zxing-android-embedded:4.3.0] C:\Users\Admin\.gradle\caches\8.9\transforms\1b046687b34884ab630ec5b77d76db20\transformed\zxing-android-embedded-4.3.0\AndroidManifest.xml:25:5-27:36
+26        android:name="android.hardware.camera"
+26-->[com.journeyapps:zxing-android-embedded:4.3.0] C:\Users\Admin\.gradle\caches\8.9\transforms\1b046687b34884ab630ec5b77d76db20\transformed\zxing-android-embedded-4.3.0\AndroidManifest.xml:26:9-47
+27        android:required="false" />
+27-->[com.journeyapps:zxing-android-embedded:4.3.0] C:\Users\Admin\.gradle\caches\8.9\transforms\1b046687b34884ab630ec5b77d76db20\transformed\zxing-android-embedded-4.3.0\AndroidManifest.xml:27:9-33
+28    <uses-feature
+28-->[com.journeyapps:zxing-android-embedded:4.3.0] C:\Users\Admin\.gradle\caches\8.9\transforms\1b046687b34884ab630ec5b77d76db20\transformed\zxing-android-embedded-4.3.0\AndroidManifest.xml:28:5-30:36
+29        android:name="android.hardware.camera.front"
+29-->[com.journeyapps:zxing-android-embedded:4.3.0] C:\Users\Admin\.gradle\caches\8.9\transforms\1b046687b34884ab630ec5b77d76db20\transformed\zxing-android-embedded-4.3.0\AndroidManifest.xml:29:9-53
+30        android:required="false" /> <!-- TODO replace above two with next line after Android 4.2 -->
+30-->[com.journeyapps:zxing-android-embedded:4.3.0] C:\Users\Admin\.gradle\caches\8.9\transforms\1b046687b34884ab630ec5b77d76db20\transformed\zxing-android-embedded-4.3.0\AndroidManifest.xml:30:9-33
+31    <!-- <uses-feature android:name="android.hardware.camera.any"/> -->
+32    <uses-feature
+32-->[com.journeyapps:zxing-android-embedded:4.3.0] C:\Users\Admin\.gradle\caches\8.9\transforms\1b046687b34884ab630ec5b77d76db20\transformed\zxing-android-embedded-4.3.0\AndroidManifest.xml:33:5-35:36
+33        android:name="android.hardware.camera.autofocus"
+33-->[com.journeyapps:zxing-android-embedded:4.3.0] C:\Users\Admin\.gradle\caches\8.9\transforms\1b046687b34884ab630ec5b77d76db20\transformed\zxing-android-embedded-4.3.0\AndroidManifest.xml:34:9-57
+34        android:required="false" />
+34-->[com.journeyapps:zxing-android-embedded:4.3.0] C:\Users\Admin\.gradle\caches\8.9\transforms\1b046687b34884ab630ec5b77d76db20\transformed\zxing-android-embedded-4.3.0\AndroidManifest.xml:35:9-33
+35    <uses-feature
+35-->[com.journeyapps:zxing-android-embedded:4.3.0] C:\Users\Admin\.gradle\caches\8.9\transforms\1b046687b34884ab630ec5b77d76db20\transformed\zxing-android-embedded-4.3.0\AndroidManifest.xml:36:5-38:36
+36        android:name="android.hardware.camera.flash"
+36-->[com.journeyapps:zxing-android-embedded:4.3.0] C:\Users\Admin\.gradle\caches\8.9\transforms\1b046687b34884ab630ec5b77d76db20\transformed\zxing-android-embedded-4.3.0\AndroidManifest.xml:37:9-53
+37        android:required="false" />
+37-->[com.journeyapps:zxing-android-embedded:4.3.0] C:\Users\Admin\.gradle\caches\8.9\transforms\1b046687b34884ab630ec5b77d76db20\transformed\zxing-android-embedded-4.3.0\AndroidManifest.xml:38:9-33
+38    <uses-feature
+38-->[com.journeyapps:zxing-android-embedded:4.3.0] C:\Users\Admin\.gradle\caches\8.9\transforms\1b046687b34884ab630ec5b77d76db20\transformed\zxing-android-embedded-4.3.0\AndroidManifest.xml:39:5-41:36
+39        android:name="android.hardware.screen.landscape"
+39-->[com.journeyapps:zxing-android-embedded:4.3.0] C:\Users\Admin\.gradle\caches\8.9\transforms\1b046687b34884ab630ec5b77d76db20\transformed\zxing-android-embedded-4.3.0\AndroidManifest.xml:40:9-57
+40        android:required="false" />
+40-->[com.journeyapps:zxing-android-embedded:4.3.0] C:\Users\Admin\.gradle\caches\8.9\transforms\1b046687b34884ab630ec5b77d76db20\transformed\zxing-android-embedded-4.3.0\AndroidManifest.xml:41:9-33
+41    <uses-feature
+41-->[com.journeyapps:zxing-android-embedded:4.3.0] C:\Users\Admin\.gradle\caches\8.9\transforms\1b046687b34884ab630ec5b77d76db20\transformed\zxing-android-embedded-4.3.0\AndroidManifest.xml:42:5-44:36
+42        android:name="android.hardware.wifi"
+42-->[com.journeyapps:zxing-android-embedded:4.3.0] C:\Users\Admin\.gradle\caches\8.9\transforms\1b046687b34884ab630ec5b77d76db20\transformed\zxing-android-embedded-4.3.0\AndroidManifest.xml:43:9-45
+43        android:required="false" />
+43-->[com.journeyapps:zxing-android-embedded:4.3.0] C:\Users\Admin\.gradle\caches\8.9\transforms\1b046687b34884ab630ec5b77d76db20\transformed\zxing-android-embedded-4.3.0\AndroidManifest.xml:44:9-33
+44
+45    <permission
+45-->[androidx.core:core:1.13.1] C:\Users\Admin\.gradle\caches\8.9\transforms\b9c6732e9686f31a9de388ec506b57b7\transformed\core-1.13.1\AndroidManifest.xml:22:5-24:47
+46        android:name="com.smartwarehouse.app.DYNAMIC_RECEIVER_NOT_EXPORTED_PERMISSION"
+46-->[androidx.core:core:1.13.1] C:\Users\Admin\.gradle\caches\8.9\transforms\b9c6732e9686f31a9de388ec506b57b7\transformed\core-1.13.1\AndroidManifest.xml:23:9-81
+47        android:protectionLevel="signature" />
+47-->[androidx.core:core:1.13.1] C:\Users\Admin\.gradle\caches\8.9\transforms\b9c6732e9686f31a9de388ec506b57b7\transformed\core-1.13.1\AndroidManifest.xml:24:9-44
+48
+49    <uses-permission android:name="com.smartwarehouse.app.DYNAMIC_RECEIVER_NOT_EXPORTED_PERMISSION" />
+49-->[androidx.core:core:1.13.1] C:\Users\Admin\.gradle\caches\8.9\transforms\b9c6732e9686f31a9de388ec506b57b7\transformed\core-1.13.1\AndroidManifest.xml:26:5-97
+49-->[androidx.core:core:1.13.1] C:\Users\Admin\.gradle\caches\8.9\transforms\b9c6732e9686f31a9de388ec506b57b7\transformed\core-1.13.1\AndroidManifest.xml:26:22-94
+50
+51    <application
+51-->F:\hakaton_1C\SmartWarehouse_V5_8\mobile\app\src\main\AndroidManifest.xml:16:5-46:19
+52        android:appComponentFactory="androidx.core.app.CoreComponentFactory"
+52-->[androidx.core:core:1.13.1] C:\Users\Admin\.gradle\caches\8.9\transforms\b9c6732e9686f31a9de388ec506b57b7\transformed\core-1.13.1\AndroidManifest.xml:28:18-86
+53        android:debuggable="true"
+54        android:extractNativeLibs="false"
+55        android:icon="@mipmap/ic_launcher"
+55-->F:\hakaton_1C\SmartWarehouse_V5_8\mobile\app\src\main\AndroidManifest.xml:19:9-43
+56        android:label="Smart Warehouse"
+56-->F:\hakaton_1C\SmartWarehouse_V5_8\mobile\app\src\main\AndroidManifest.xml:18:9-40
+57        android:roundIcon="@mipmap/ic_launcher_round"
+57-->F:\hakaton_1C\SmartWarehouse_V5_8\mobile\app\src\main\AndroidManifest.xml:20:9-54
+58        android:theme="@android:style/Theme.Material.Light.NoActionBar"
+58-->F:\hakaton_1C\SmartWarehouse_V5_8\mobile\app\src\main\AndroidManifest.xml:17:9-72
+59        android:usesCleartextTraffic="true" >
+59-->F:\hakaton_1C\SmartWarehouse_V5_8\mobile\app\src\main\AndroidManifest.xml:21:9-44
+60        <activity
+60-->F:\hakaton_1C\SmartWarehouse_V5_8\mobile\app\src\main\AndroidManifest.xml:23:9-32:20
+61            android:name="com.smartwarehouse.app.MainActivity"
+61-->F:\hakaton_1C\SmartWarehouse_V5_8\mobile\app\src\main\AndroidManifest.xml:24:13-41
+62            android:exported="true" >
+62-->F:\hakaton_1C\SmartWarehouse_V5_8\mobile\app\src\main\AndroidManifest.xml:25:13-36
+63            <intent-filter>
+63-->F:\hakaton_1C\SmartWarehouse_V5_8\mobile\app\src\main\AndroidManifest.xml:27:13-30:29
+64                <action android:name="android.intent.action.MAIN" />
+64-->F:\hakaton_1C\SmartWarehouse_V5_8\mobile\app\src\main\AndroidManifest.xml:28:17-68
+64-->F:\hakaton_1C\SmartWarehouse_V5_8\mobile\app\src\main\AndroidManifest.xml:28:25-66
+65
+66                <category android:name="android.intent.category.LAUNCHER" />
+66-->F:\hakaton_1C\SmartWarehouse_V5_8\mobile\app\src\main\AndroidManifest.xml:29:17-76
+66-->F:\hakaton_1C\SmartWarehouse_V5_8\mobile\app\src\main\AndroidManifest.xml:29:27-74
+67            </intent-filter>
+68        </activity>
+69        <activity
+69-->F:\hakaton_1C\SmartWarehouse_V5_8\mobile\app\src\main\AndroidManifest.xml:34:9-39:56
+70            android:name="com.smartwarehouse.app.ProductCaptureActivity"
+70-->F:\hakaton_1C\SmartWarehouse_V5_8\mobile\app\src\main\AndroidManifest.xml:35:13-51
+71            android:exported="false"
+71-->F:\hakaton_1C\SmartWarehouse_V5_8\mobile\app\src\main\AndroidManifest.xml:38:13-37
+72            android:screenOrientation="portrait"
+72-->F:\hakaton_1C\SmartWarehouse_V5_8\mobile\app\src\main\AndroidManifest.xml:36:13-49
+73            android:stateNotNeeded="true"
+73-->F:\hakaton_1C\SmartWarehouse_V5_8\mobile\app\src\main\AndroidManifest.xml:37:13-42
+74            android:theme="@style/zxing_CaptureTheme" />
+74-->F:\hakaton_1C\SmartWarehouse_V5_8\mobile\app\src\main\AndroidManifest.xml:39:13-54
+75        <activity
+75-->F:\hakaton_1C\SmartWarehouse_V5_8\mobile\app\src\main\AndroidManifest.xml:41:9-45:56
+76            android:name="com.smartwarehouse.app.CellCaptureActivity"
+76-->F:\hakaton_1C\SmartWarehouse_V5_8\mobile\app\src\main\AndroidManifest.xml:41:19-54
+77            android:exported="false"
+77-->F:\hakaton_1C\SmartWarehouse_V5_8\mobile\app\src\main\AndroidManifest.xml:44:13-37
+78            android:screenOrientation="portrait"
+78-->F:\hakaton_1C\SmartWarehouse_V5_8\mobile\app\src\main\AndroidManifest.xml:42:13-49
+79            android:stateNotNeeded="true"
+79-->F:\hakaton_1C\SmartWarehouse_V5_8\mobile\app\src\main\AndroidManifest.xml:43:13-42
+80            android:theme="@style/zxing_CaptureTheme" />
+80-->F:\hakaton_1C\SmartWarehouse_V5_8\mobile\app\src\main\AndroidManifest.xml:45:13-54
+81        <activity
+81-->[com.journeyapps:zxing-android-embedded:4.3.0] C:\Users\Admin\.gradle\caches\8.9\transforms\1b046687b34884ab630ec5b77d76db20\transformed\zxing-android-embedded-4.3.0\AndroidManifest.xml:47:9-53:63
+82            android:name="com.journeyapps.barcodescanner.CaptureActivity"
+82-->[com.journeyapps:zxing-android-embedded:4.3.0] C:\Users\Admin\.gradle\caches\8.9\transforms\1b046687b34884ab630ec5b77d76db20\transformed\zxing-android-embedded-4.3.0\AndroidManifest.xml:48:13-74
+83            android:clearTaskOnLaunch="true"
+83-->[com.journeyapps:zxing-android-embedded:4.3.0] C:\Users\Admin\.gradle\caches\8.9\transforms\1b046687b34884ab630ec5b77d76db20\transformed\zxing-android-embedded-4.3.0\AndroidManifest.xml:49:13-45
+84            android:screenOrientation="sensorLandscape"
+84-->[com.journeyapps:zxing-android-embedded:4.3.0] C:\Users\Admin\.gradle\caches\8.9\transforms\1b046687b34884ab630ec5b77d76db20\transformed\zxing-android-embedded-4.3.0\AndroidManifest.xml:50:13-56
+85            android:stateNotNeeded="true"
+85-->[com.journeyapps:zxing-android-embedded:4.3.0] C:\Users\Admin\.gradle\caches\8.9\transforms\1b046687b34884ab630ec5b77d76db20\transformed\zxing-android-embedded-4.3.0\AndroidManifest.xml:51:13-42
+86            android:theme="@style/zxing_CaptureTheme"
+86-->[com.journeyapps:zxing-android-embedded:4.3.0] C:\Users\Admin\.gradle\caches\8.9\transforms\1b046687b34884ab630ec5b77d76db20\transformed\zxing-android-embedded-4.3.0\AndroidManifest.xml:52:13-54
+87            android:windowSoftInputMode="stateAlwaysHidden" />
+87-->[com.journeyapps:zxing-android-embedded:4.3.0] C:\Users\Admin\.gradle\caches\8.9\transforms\1b046687b34884ab630ec5b77d76db20\transformed\zxing-android-embedded-4.3.0\AndroidManifest.xml:53:13-60
+88
+89        <provider
+89-->[androidx.profileinstaller:profileinstaller:1.3.0] C:\Users\Admin\.gradle\caches\8.9\transforms\4cbbd2923b1f35f91199acdcd8277004\transformed\profileinstaller-1.3.0\AndroidManifest.xml:24:9-32:20
+90            android:name="androidx.startup.InitializationProvider"
+90-->[androidx.profileinstaller:profileinstaller:1.3.0] C:\Users\Admin\.gradle\caches\8.9\transforms\4cbbd2923b1f35f91199acdcd8277004\transformed\profileinstaller-1.3.0\AndroidManifest.xml:25:13-67
+91            android:authorities="com.smartwarehouse.app.androidx-startup"
+91-->[androidx.profileinstaller:profileinstaller:1.3.0] C:\Users\Admin\.gradle\caches\8.9\transforms\4cbbd2923b1f35f91199acdcd8277004\transformed\profileinstaller-1.3.0\AndroidManifest.xml:26:13-68
+92            android:exported="false" >
+92-->[androidx.profileinstaller:profileinstaller:1.3.0] C:\Users\Admin\.gradle\caches\8.9\transforms\4cbbd2923b1f35f91199acdcd8277004\transformed\profileinstaller-1.3.0\AndroidManifest.xml:27:13-37
+93            <meta-data
+93-->[androidx.profileinstaller:profileinstaller:1.3.0] C:\Users\Admin\.gradle\caches\8.9\transforms\4cbbd2923b1f35f91199acdcd8277004\transformed\profileinstaller-1.3.0\AndroidManifest.xml:29:13-31:52
+94                android:name="androidx.profileinstaller.ProfileInstallerInitializer"
+94-->[androidx.profileinstaller:profileinstaller:1.3.0] C:\Users\Admin\.gradle\caches\8.9\transforms\4cbbd2923b1f35f91199acdcd8277004\transformed\profileinstaller-1.3.0\AndroidManifest.xml:30:17-85
+95                android:value="androidx.startup" />
+95-->[androidx.profileinstaller:profileinstaller:1.3.0] C:\Users\Admin\.gradle\caches\8.9\transforms\4cbbd2923b1f35f91199acdcd8277004\transformed\profileinstaller-1.3.0\AndroidManifest.xml:31:17-49
+96        </provider>
+97
+98        <receiver
+98-->[androidx.profileinstaller:profileinstaller:1.3.0] C:\Users\Admin\.gradle\caches\8.9\transforms\4cbbd2923b1f35f91199acdcd8277004\transformed\profileinstaller-1.3.0\AndroidManifest.xml:34:9-52:20
+99            android:name="androidx.profileinstaller.ProfileInstallReceiver"
+99-->[androidx.profileinstaller:profileinstaller:1.3.0] C:\Users\Admin\.gradle\caches\8.9\transforms\4cbbd2923b1f35f91199acdcd8277004\transformed\profileinstaller-1.3.0\AndroidManifest.xml:35:13-76
+100            android:directBootAware="false"
+100-->[androidx.profileinstaller:profileinstaller:1.3.0] C:\Users\Admin\.gradle\caches\8.9\transforms\4cbbd2923b1f35f91199acdcd8277004\transformed\profileinstaller-1.3.0\AndroidManifest.xml:36:13-44
+101            android:enabled="true"
+101-->[androidx.profileinstaller:profileinstaller:1.3.0] C:\Users\Admin\.gradle\caches\8.9\transforms\4cbbd2923b1f35f91199acdcd8277004\transformed\profileinstaller-1.3.0\AndroidManifest.xml:37:13-35
+102            android:exported="true"
+102-->[androidx.profileinstaller:profileinstaller:1.3.0] C:\Users\Admin\.gradle\caches\8.9\transforms\4cbbd2923b1f35f91199acdcd8277004\transformed\profileinstaller-1.3.0\AndroidManifest.xml:38:13-36
+103            android:permission="android.permission.DUMP" >
+103-->[androidx.profileinstaller:profileinstaller:1.3.0] C:\Users\Admin\.gradle\caches\8.9\transforms\4cbbd2923b1f35f91199acdcd8277004\transformed\profileinstaller-1.3.0\AndroidManifest.xml:39:13-57
+104            <intent-filter>
+104-->[androidx.profileinstaller:profileinstaller:1.3.0] C:\Users\Admin\.gradle\caches\8.9\transforms\4cbbd2923b1f35f91199acdcd8277004\transformed\profileinstaller-1.3.0\AndroidManifest.xml:40:13-42:29
+105                <action android:name="androidx.profileinstaller.action.INSTALL_PROFILE" />
+105-->[androidx.profileinstaller:profileinstaller:1.3.0] C:\Users\Admin\.gradle\caches\8.9\transforms\4cbbd2923b1f35f91199acdcd8277004\transformed\profileinstaller-1.3.0\AndroidManifest.xml:41:17-91
+105-->[androidx.profileinstaller:profileinstaller:1.3.0] C:\Users\Admin\.gradle\caches\8.9\transforms\4cbbd2923b1f35f91199acdcd8277004\transformed\profileinstaller-1.3.0\AndroidManifest.xml:41:25-88
+106            </intent-filter>
+107            <intent-filter>
+107-->[androidx.profileinstaller:profileinstaller:1.3.0] C:\Users\Admin\.gradle\caches\8.9\transforms\4cbbd2923b1f35f91199acdcd8277004\transformed\profileinstaller-1.3.0\AndroidManifest.xml:43:13-45:29
+108                <action android:name="androidx.profileinstaller.action.SKIP_FILE" />
+108-->[androidx.profileinstaller:profileinstaller:1.3.0] C:\Users\Admin\.gradle\caches\8.9\transforms\4cbbd2923b1f35f91199acdcd8277004\transformed\profileinstaller-1.3.0\AndroidManifest.xml:44:17-85
+108-->[androidx.profileinstaller:profileinstaller:1.3.0] C:\Users\Admin\.gradle\caches\8.9\transforms\4cbbd2923b1f35f91199acdcd8277004\transformed\profileinstaller-1.3.0\AndroidManifest.xml:44:25-82
+109            </intent-filter>
+110            <intent-filter>
+110-->[androidx.profileinstaller:profileinstaller:1.3.0] C:\Users\Admin\.gradle\caches\8.9\transforms\4cbbd2923b1f35f91199acdcd8277004\transformed\profileinstaller-1.3.0\AndroidManifest.xml:46:13-48:29
+111                <action android:name="androidx.profileinstaller.action.SAVE_PROFILE" />
+111-->[androidx.profileinstaller:profileinstaller:1.3.0] C:\Users\Admin\.gradle\caches\8.9\transforms\4cbbd2923b1f35f91199acdcd8277004\transformed\profileinstaller-1.3.0\AndroidManifest.xml:47:17-88
+111-->[androidx.profileinstaller:profileinstaller:1.3.0] C:\Users\Admin\.gradle\caches\8.9\transforms\4cbbd2923b1f35f91199acdcd8277004\transformed\profileinstaller-1.3.0\AndroidManifest.xml:47:25-85
+112            </intent-filter>
+113            <intent-filter>
+113-->[androidx.profileinstaller:profileinstaller:1.3.0] C:\Users\Admin\.gradle\caches\8.9\transforms\4cbbd2923b1f35f91199acdcd8277004\transformed\profileinstaller-1.3.0\AndroidManifest.xml:49:13-51:29
+114                <action android:name="androidx.profileinstaller.action.BENCHMARK_OPERATION" />
+114-->[androidx.profileinstaller:profileinstaller:1.3.0] C:\Users\Admin\.gradle\caches\8.9\transforms\4cbbd2923b1f35f91199acdcd8277004\transformed\profileinstaller-1.3.0\AndroidManifest.xml:50:17-95
+114-->[androidx.profileinstaller:profileinstaller:1.3.0] C:\Users\Admin\.gradle\caches\8.9\transforms\4cbbd2923b1f35f91199acdcd8277004\transformed\profileinstaller-1.3.0\AndroidManifest.xml:50:25-92
+115            </intent-filter>
+116        </receiver>
+117    </application>
+118
+119</manifest>

@@ -1,0 +1,10 @@
+#Sun Dec 06 06:55:14 MSK 2026
+base.0=F\:\\hakaton_1C\\SmartWarehouse_V5_8\\mobile\\app\\build\\intermediates\\dex\\debug\\mergeExtDexDebug\\classes.dex
+base.1=F\:\\hakaton_1C\\SmartWarehouse_V5_8\\mobile\\app\\build\\intermediates\\dex\\debug\\mergeProjectDexDebug\\0\\classes.dex
+base.2=F\:\\hakaton_1C\\SmartWarehouse_V5_8\\mobile\\app\\build\\intermediates\\dex\\debug\\mergeProjectDexDebug\\4\\classes.dex
+path.0=classes.dex
+path.1=0/classes.dex
+path.2=4/classes.dex
+renamed.0=classes.dex
+renamed.1=classes2.dex
+renamed.2=classes3.dex
