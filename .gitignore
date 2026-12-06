@@ -8,6 +8,24 @@ build/
 local.properties
 .idea/
 
+server/.operator-token
+.venv_win/
+
+.venv_win/
+.venv_win_old/
+server/.operator-token
+server/*.db*
+barcode_backups/
+*.apk
+
+# Portable EXE build
+/build/
+/dist/
+/release/
+/platform-tools/
+/portable-test/
+/warehouse-server.spec
+
 # Python
 .venv_win/
 __pycache__/
@@ -16,31 +34,20 @@ __pycache__/
 # Node.js
 node_modules/
 
-# Build artifacts
-build/
-dist/
-release/
-*.spec
-
-# Android
-.gradle/
+# Android and IDE
 .idea/
+.gradle/
+build/
 local.properties
 *.apk
 *.aab
-
-# External tools
-platform-tools/
-
-# Temporary files
-portable-test/
-*.log
 
 # Security
 .operator-token
 .env
 
-# Database temporary files
+# Temporary files
+*.log
 *.db-wal
 *.db-shm
 *.db-journal

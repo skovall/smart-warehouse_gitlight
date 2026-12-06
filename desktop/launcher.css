@@ -1,0 +1,19 @@
+:root{color-scheme:dark;font-family:"Segoe UI",sans-serif;background:#101d2e;color:#f3f6fa}*{box-sizing:border-box}body{margin:0}main{max-width:560px;margin:auto;padding:24px 28px}header{text-align:center}header img{width:80px;height:80px;object-fit:contain;border-radius:18px}h1{font-size:30px;margin:6px 0 2px;letter-spacing:-.7px}.version{color:#efb35d;font-size:12px;letter-spacing:2px;font-weight:700}p{color:#b4c3d4;font-size:13px;line-height:1.5}section{margin-top:20px}h2{font-size:12px;text-transform:uppercase;letter-spacing:1px;color:#b4c3d4;margin:0 0 10px}button{font:inherit;color:inherit;cursor:pointer}button[data-mode]:not(.plain){width:100%;display:flex;align-items:center;text-align:left;gap:12px;padding:12px;margin:8px 0;border:1px solid #30465e;border-radius:12px;background:#1c3048;min-height:64px}button[data-mode]:hover:not(:disabled){background:#29435e;border-color:#efb35d}button:focus-visible{outline:2px solid #efb35d;outline-offset:3px}button:disabled{opacity:.55;cursor:default}.symbol{display:grid;place-items:center;min-width:44px;height:40px;border-radius:8px;background:#263c53;color:#efb35d;font-size:12px;font-weight:700}strong,small{display:block}strong{font-size:15px}small{font-size:12px;color:#b4c3d4;margin-top:4px}.arrow{margin-left:auto;color:#efb35d;font-size:24px}button.install[data-mode]{border-color:#efb35d}#status{min-height:20px;text-align:center;margin:14px 0 8px}footer{display:flex;justify-content:space-between;border-top:1px solid #30465e;padding-top:10px}.plain{background:transparent;border:0;padding:8px;color:#d9e3ef}.plain:hover:not(:disabled){color:#efb35d}.credit{text-align:center;font-size:11px;margin:5px}dialog{background:#1c3048;border:1px solid #efb35d;border-radius:12px;padding:24px;max-width:85%}dialog::backdrop{background:#0009}
+
+#installDialog{max-width:440px;width:calc(100% - 60px);box-sizing:border-box}#installMessage{white-space:pre-wrap;overflow-wrap:anywhere;max-height:240px;overflow:auto}.install-actions{display:flex;gap:12px;flex-wrap:wrap}.install-actions button{width:auto;flex:1}#installDialog [hidden]{display:none!important}
+
+/* Installation dialog: independent of launcher mode buttons. */
+#installDialog{color:#f3f6fa;padding:24px;border-radius:16px}
+#installTitle{font-size:22px;text-transform:none;letter-spacing:0;color:#fff;margin-bottom:16px}
+#installChecks p{color:#75dca3;font-size:14px;margin:6px 0}
+#installMessage{background:#101d2e;border-radius:9px;padding:12px;color:#d9e3ef;margin:16px 0}
+#installDialog .install-actions{flex-direction:column;gap:10px}
+#installDialog .install-actions button{width:100%;min-height:44px;border-radius:8px;padding:10px 14px;font-weight:600}
+#installYes{background:#efb35d;color:#101d2e;border:1px solid #efb35d}
+#installYes:hover{background:#ffd08a}
+#installNo{background:transparent;border:1px solid #53677e;color:#f3f6fa}
+#installNo:hover{background:#263c53}
+
+.install-heading{display:flex;align-items:center;gap:12px;margin-bottom:16px}.install-heading #installTitle{margin:0}#warningIcon{color:#efb35d;font-size:30px;line-height:1}#usbHelp{background:#101d2e;border-radius:9px;padding:14px;color:#d9e3ef;margin:0 0 16px;font-size:13px;line-height:1.55}#usbHelp ol{padding-left:20px;margin:8px 0 0}#usbHelp li+li{margin-top:5px}#installDialog.usb-error #installMessage{background:transparent;padding:0;margin:0 0 14px}#installDialog{max-height:calc(100vh - 40px);overflow:auto}
+
+#connectionLocalDark{border:0;background:transparent;color:#b4c3d4}#connectionLocalDark:hover{color:#efb35d}

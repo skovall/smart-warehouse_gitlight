@@ -1,0 +1,48 @@
+{
+  "appId": "com.smartwarehouse.desktop",
+  "productName": "SmartWarehouse",
+  "asar": true,
+  "directories": {
+    "output": "../release"
+  },
+  "files": [
+    "**/*",
+    "!electron-builder.json"
+  ],
+  "extraResources": [
+    {
+      "from": "../dist/warehouse-server",
+      "to": "server"
+    },
+    {
+      "from": "../server/warehouse_v2.db",
+      "to": "initial/warehouse_v2.db"
+    },
+    {
+      "from": "../data",
+      "to": "data"
+    },
+    {
+      "from": "../platform-tools",
+      "to": "platform-tools"
+    },
+    {
+      "from": "../android-apk/SmartWarehouse.apk",
+      "to": "android-apk/SmartWarehouse.apk"
+    }
+  ],
+  "win": {
+    "icon": "assets/warehouse_icon.ico",
+    "target": [
+      {
+        "target": "portable",
+        "arch": [
+          "x64"
+        ]
+      }
+    ]
+  },
+  "portable": {
+    "artifactName": "SmartWarehouse.exe"
+  }
+}
