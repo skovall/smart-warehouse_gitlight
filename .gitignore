@@ -7,3 +7,40 @@ node_modules/
 build/
 local.properties
 .idea/
+
+# Python
+.venv_win/
+__pycache__/
+*.pyc
+
+# Node.js
+node_modules/
+
+# Build artifacts
+build/
+dist/
+release/
+*.spec
+
+# Android
+.gradle/
+.idea/
+local.properties
+*.apk
+*.aab
+
+# External tools
+platform-tools/
+
+# Temporary files
+portable-test/
+*.log
+
+# Security
+.operator-token
+.env
+
+# Database temporary files
+*.db-wal
+*.db-shm
+*.db-journal
